@@ -66,8 +66,8 @@ export default function ActivityLevelScreen() {
 
   function handleNext() {
     if (!isValid) return;
-    if (goal === "recomp") {
-      // Recomp skips pace screen, goes to results
+    if (goal === "recomp" || goal === "maintain") {
+      // Recomp and maintain skip pace screen, go directly to results
       router.push("/(onboarding)/results");
     } else {
       router.push("/(onboarding)/goal-pace");
