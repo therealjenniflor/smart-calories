@@ -105,3 +105,17 @@ $$;
 create trigger handle_updated_at
   before update on public.user_profiles
   for each row execute procedure public.handle_updated_at();
+
+-- Delete policies
+create policy "Users can delete own profile"
+  on public.user_profiles for delete
+  using (auth.uid() = user_id);
+
+create policy "Users can delete own measurements"
+  on public.body_measurements for delete
+  using (auth.uid() = user_id);
+
+-- Indexes for common queries
+create index user_profiles_user_id_idx on public.user_profiles(user_id);
+create index body_measurements_user_id_idx on public.body_measurements(user_id);
+create index body_measurements_user_logged_idx on public.body_measurements(user_id, logged_at desc);
