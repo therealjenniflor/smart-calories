@@ -16,7 +16,7 @@ export default function SignUpScreen() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { signUp, loading: emailLoading, error: emailError } = useEmailAuth();
+  const { signUp, loading: emailLoading, error: emailError, message } = useEmailAuth();
   const { signInWithGoogle, loading: googleLoading } = useGoogleAuth();
   const { signInWithApple, loading: appleLoading } = useAppleAuth();
 
@@ -57,16 +57,18 @@ export default function SignUpScreen() {
               placeholderTextColor="#9ca3af"
               autoCapitalize="none"
               keyboardType="email-address"
-              value={email}
+              value={message ? "" : email}
               onChangeText={setEmail}
+              editable={!message}
             />
             <TextInput
               className="border border-gray-200 rounded-xl px-4 py-3.5 text-base text-gray-900"
               placeholder="Password"
               placeholderTextColor="#9ca3af"
               secureTextEntry
-              value={password}
+              value={message ? "" : password}
               onChangeText={setPassword}
+              editable={!message}
             />
           </View>
 
@@ -74,10 +76,16 @@ export default function SignUpScreen() {
             <Text className="text-red-500 text-sm mb-4">{emailError}</Text>
           ) : null}
 
+          {message ? (
+            <View className="bg-green-50 border border-green-200 rounded-xl p-4 mb-4">
+              <Text className="text-green-700 text-sm text-center">{message}</Text>
+            </View>
+          ) : null}
+
           <Pressable
             className="bg-green-500 rounded-2xl py-4 items-center mb-6 active:opacity-80 disabled:opacity-50"
             onPress={handleSignUp}
-            disabled={loading}
+            disabled={loading || !!message}
           >
             <Text className="text-white text-base font-semibold">
               {emailLoading ? "Creating account..." : "Create account"}

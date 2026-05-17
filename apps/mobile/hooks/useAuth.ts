@@ -5,13 +5,20 @@ import * as AppleAuthentication from "expo-apple-authentication";
 export function useEmailAuth() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
 
   async function signUp(email: string, password: string) {
     try {
       setLoading(true);
       setError(null);
-      const { error } = await supabase.auth.signUp({ email, password });
-      if (error) setError(error.message);
+      setMessage(null);
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) {
+        setError(error.message);
+      } else if (data.user && !data.session) {
+        // Email confirmation required
+        setMessage("Check your email to confirm your account, then sign in.");
+      }
     } finally {
       setLoading(false);
     }
@@ -21,6 +28,7 @@ export function useEmailAuth() {
     try {
       setLoading(true);
       setError(null);
+      setMessage(null);
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setError(error.message);
     } finally {
@@ -28,7 +36,7 @@ export function useEmailAuth() {
     }
   }
 
-  return { signUp, signIn, loading, error };
+  return { signUp, signIn, loading, error, message };
 }
 
 export function useAppleAuth() {
