@@ -11,6 +11,7 @@ export default function OnboardingLayout() {
       <Stack.Screen name="goal-pace" />
       <Stack.Screen name="results" />
       <Stack.Screen name="measurements" />
+      <Stack.Screen name="complete" />
     </Stack>
   );
 }
