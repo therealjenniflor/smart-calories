@@ -1,5 +1,4 @@
-// Mirror of ExerciseType from @smart-calories/db — kept local to avoid rootDir constraint
-export type ExerciseType = "lifting" | "cardio" | "mixed" | "other";
+import type { ExerciseType } from "@smart-calories/db";
 
 export interface ActivityInput {
   exercise_days: number;

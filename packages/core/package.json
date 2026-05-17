@@ -13,6 +13,9 @@
   "scripts": {
     "type-check": "tsc --noEmit"
   },
+  "dependencies": {
+    "@smart-calories/db": "*"
+  },
   "devDependencies": {
     "typescript": "^5.4.0"
   }
