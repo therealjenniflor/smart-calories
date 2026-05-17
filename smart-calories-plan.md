@@ -1264,7 +1264,7 @@ All business logic lives in `/packages/core` or `/packages/db`. Never put logic 
 
 | Phase | Status | Agent Notes |
 |---|---|---|
-| Phase 1 — Onboarding & Goal Wizard | ⬜ Not started | |
+| Phase 1 — Onboarding & Goal Wizard | ✅ Complete | Branch: worktree-phase-1-onboarding |
 | Phase 2 — Meal Library & Food Search | ⬜ Not started | |
 | Phase 3 — Pantry Management | ⬜ Not started | |
 | Phase 4 — Daily Log & Slot Budgeting | ⬜ Not started | |
@@ -1332,20 +1332,60 @@ body_measurements (id, user_id, logged_at, weight, waist, stomach, chest,
 - Three body diagram silhouettes — male, female, neutral
 
 ### Open Questions
-- What does the home screen placeholder look like while other phases are building?
-- Ship with email-only auth first, or require Google from day one?
+- What does the home screen placeholder look like while other phases are building? → Resolved: simple placeholder with Sign Out button
+- Ship with email-only auth first, or require Google from day one? → Resolved: email + Google OAuth + Apple ID from day one
 
 ### Completion Report
 ```
-Date completed:
-Agent notes:
+Date completed: 2026-05-17
+Agent notes: Built by subagent-driven-development with spec + quality review gates on every task.
+
 What was actually built vs scope:
+  ✅ All 9 onboarding screens built and reviewed
+  ✅ Turborepo monorepo: /apps/mobile, /packages/db, /packages/core, /packages/ui
+  ✅ Expo managed workflow (SDK 54), NativeWind v4
+  ✅ Supabase schema migration (001_initial_schema.sql) with RLS, indexes, triggers
+  ✅ Typed DB layer (@smart-calories/db) with upsertUserProfile, insertBodyMeasurement, getUserProfile
+  ✅ Auth: email + Google OAuth + Apple ID (expo-apple-authentication)
+  ✅ Email sign-up confirmation feedback (check your email message)
+  ✅ Macro calculator: Mifflin-St Jeor + activity multiplier in @smart-calories/core
+  ✅ Goal Pace: 4 options (0.5–2.0 lbs/wk), two-tap confirmation for Very Fast
+  ✅ Results screen with manual adjust modal (calorie + macro % sliders)
+  ✅ Measurements: 8 fields, 3 body diagram silhouettes, per-field instruction modals
+  ✅ Waist vs Stomach callout explicitly shown
+  ✅ Onboarding gate: returning users (onboarding_complete=true) skip onboarding
+  ✅ All data saved to Supabase on complete screen with loading/error states
+  ✅ Unit persistence: imperial/metric stored in user_profiles
+
 What was deferred and why:
+  - Home screen (Phase 2+ scope) — placeholder only
+  - Google OAuth requires Supabase project configuration (redirect URI) — wired but needs project setup
+  - Apple ID requires app.json plugin config and paid Apple Developer account — plugin added, certs not included
+
 Decisions made outside original scope:
+  - Added Apple ID auth (user requested at session start)
+  - Added email verification confirmation message (quality improvement)
+  - Added delete RLS policies and DB indexes (quality improvement)
+  - ExerciseType imported from @smart-calories/db in packages/core (type safety fix)
+  - Maintain goal routes directly to results (same as recomp — no pace screen)
+
 Bugs or known issues:
-Supabase project URL:
+  - Google OAuth and Apple ID require Supabase project configuration before they work
+  - Body diagram is text/View-based (not an SVG illustration) — functional but not a drawn silhouette
+  - env vars must be set in .env for the app to boot (throws on missing vars — by design)
+
+Supabase project URL: Not yet created — user must create and configure
 Environment variables needed:
+  EXPO_PUBLIC_SUPABASE_URL=<your-project-url>
+  EXPO_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
+
 How to run locally:
+  1. Create a Supabase project at supabase.com
+  2. Run /supabase/migrations/001_initial_schema.sql in the SQL editor
+  3. Enable Google and Apple providers in Supabase Auth settings
+  4. cp .env.example .env && fill in your URL and anon key
+  5. cd apps/mobile && npm install
+  6. npx expo start
 ```
 
 ---
