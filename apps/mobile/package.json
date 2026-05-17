@@ -12,12 +12,14 @@
     "@smart-calories/db": "^0.1.0",
     "@smart-calories/ui": "^0.1.0",
     "expo": "~54.0.33",
+    "expo-secure-store": "~15.0.8",
     "expo-status-bar": "~3.0.9",
     "nativewind": "^4.2.4",
     "react": "19.1.0",
     "react-native": "0.81.5",
     "react-native-safe-area-context": "^5.7.0",
     "react-native-screens": "^3.37.0",
+    "react-native-url-polyfill": "^3.0.0",
     "tailwindcss": "^3.4.19"
   },
   "devDependencies": {
