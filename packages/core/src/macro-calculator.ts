@@ -23,6 +23,5 @@ export interface UserStats {
 }
 
 export function calculateMacros(_stats: UserStats): MacroTargets {
-  // Stub — implemented in Task 7
-  return { calories: 0, protein_g: 0, carbs_g: 0, fat_g: 0, tdee: 0, deficit_kcal: 0 };
+  throw new Error("calculateMacros not yet implemented — implement in Task 7");
 }

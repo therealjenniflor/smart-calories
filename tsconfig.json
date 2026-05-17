@@ -3,6 +3,12 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@smart-calories/db": ["packages/db/src/index.ts"],
+      "@smart-calories/core": ["packages/core/src/index.ts"],
+      "@smart-calories/ui": ["packages/ui/src/index.ts"]
+    }
   }
 }
